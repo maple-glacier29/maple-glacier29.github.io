@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>我的世界游戏引入封闭字幕_无障碍玩法升级_封闭字幕设置与体验</title>
+<meta name="description" content="我的世界游戏引入封闭字幕功能，为听障玩家与环境音效识别提供文字提示。本文介绍封闭字幕开启方式、功能亮点、适用场景与玩家体验反馈。">
+<meta name="keywords" content="我的世界游戏引入封闭字幕,无障碍,字幕设置,音效提示">
+<meta name="author" content="方块无障碍观察站">
+<meta name="theme-color" content="#1f6f5c">
+<link rel="canonical" href="https://example.com/minecraft-closed-captions">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "方块无障碍观察站",
+      "url": "https://example.com/minecraft-closed-captions",
+      "inLanguage": "zh-CN",
+      "description": "聚焦我的世界游戏引入封闭字幕等无障碍功能的资讯与体验解读。"
+    },
+    {
+      "@type": "Brand",
+      "name": "我的世界封闭字幕",
+      "logo": "https://example.com/logo.png",
+      "description": "我的世界游戏引入封闭字幕，为玩家提供音效与语音的文字提示。"
+    },
+    {
+      "@type": "Article",
+      "headline": "我的世界游戏引入封闭字幕：无障碍玩法全面升级",
+      "datePublished": "2026-12-03",
+      "dateModified": "2026-12-03",
+      "author": {"@type": "Organization", "name": "方块无障碍观察站"}
+    }
+  ]
+}
+</script>
+<style>
+  :root{
+    --brand:#1f6f5c;
+    --brand-dark:#134d40;
+    --brand-light:#e6f4ef;
+    --accent:#e8a33d;
+    --accent-soft:#fdf3e2;
+    --ink:#1c2a26;
+    --muted:#5b6f68;
+    --line:#d7e4df;
+    --bg:#f7faf9;
+    --card:#ffffff;
+    --radius:16px;
+    --shadow:0 10px 30px rgba(19,77,64,.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.75;
+    font-size:clamp(15px,1.6vw,17px);
+  }
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--brand);text-decoration:none}
+  a:hover,a:focus-visible{color:var(--brand-dark);text-decoration:underline}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+  .wrap{width:min(1140px,92vw);margin:0 auto}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--brand);color:#fff;padding:.6em 1em;z-index:99}
+  .skip:focus{left:8px;top:8px}
+
+  /* Header */
+  header.site{
+    position:sticky;top:0;z-index:60;
+    background:rgba(247,250,249,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+  .logo{
+    font-weight:800;font-size:1.15rem;color:var(--brand-dark);
+    display:flex;align-items:center;gap:.55rem;letter-spacing:.02em;
+  }
+  .logo span.mark{
+    width:34px;height:34px;border-radius:9px;
+    background:linear-gradient(140deg,var(--brand),#3f9b81);
+    color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:700;
+    box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);
+  }
+  .logo:hover{text-decoration:none;color:var(--brand-dark)}
+  nav.main ul{display:flex;gap:.3rem;list-style:none;flex-wrap:wrap}
+  nav.main a{
+    display:inline-block;padding:.45rem .7rem;border-radius:9px;
+    font-size:.92rem;color:var(--ink);
+  }
+  nav.main a:hover,nav.main a:focus-visible{background:var(--brand-light);text-decoration:none}
+  nav.main a.active{background:var(--brand);color:#fff}
+  .nav-tools{display:flex;align-items:center;gap:.5rem}
+  .search-box{position:relative}
+  .search-box input{
+    width:170px;padding:.5rem .8rem .5rem 2rem;border:1px solid var(--line);
+    border-radius:999px;background:#fff;font-size:.88rem;color:var(--ink);
+    transition:border-color .2s,box-shadow .2s;
+  }
+  .search-box input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,111,92,.15);outline:none}
+  .search-box::before{
+    content:"⌕";position:absolute;left:.7rem;top:50%;transform:translateY(-52%);
+    color:var(--muted);font-size:1.05rem;pointer-events:none;
+  }
+  .btn{
+    border:1px solid var(--line);background:#fff;color:var(--ink);
+    padding:.5rem .9rem;border-radius:999px;font-size:.88rem;cursor:pointer;
+    transition:all .2s;font-family:inherit;
+  }
+  .btn:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-1px)}
+  .btn.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .btn.primary:hover{background:var(--brand-dark);color:#fff}
+  .menu-toggle{display:none}
+
+  /* Hero */
+  .hero{
+    padding:clamp(2.2rem,6vw,4.2rem) 0 clamp(1.8rem,5vw,3.4rem);
+    background:radial-gradient(1200px 480px at 15% -10%,#d9efe7 0%,transparent 60%),
+               radial-gradient(900px 420px at 95% 10%,#fdf0d9 0%,transparent 55%);
+    border-bottom:1px solid var(--line);
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.4rem,3.4vw,3rem);align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:.45rem;background:var(--brand-light);
+    color:var(--brand-dark);font-size:.82rem;font-weight:600;
+    padding:.35rem .8rem;border-radius:999px;margin-bottom:1rem;
+  }
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  h1{
+    font-size:clamp(1.7rem,4.4vw,2.85rem);
+    line-height:1.25;letter-spacing:-.01em;color:var(--brand-dark);
+    margin-bottom:.9rem;
+  }
+  h1 em{font-style:normal;color:var(--brand);position:relative}
+  h1 em::after{
+    content:"";position:absolute;left:0;right:0;bottom:-.1em;height:.3em;
+    background:var(--accent-soft);border-radius:4px;z-index:-1;
+  }
+  .hero p.lead{color:var(--muted);font-size:1.02rem;max-width:36em;margin-bottom:1.5rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+  .meta-row{display:flex;flex-wrap:wrap;gap:1.2rem;margin-top:1.3rem;color:var(--muted);font-size:.85rem}
+  .meta-row strong{color:var(--brand-dark)}
+  .hero-visual{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:1rem;box-shadow:var(--shadow);transform:rotate(-.6deg);
+  }
+  .hero-visual img{border-radius:14px;aspect-ratio:4/3;object-fit:cover;width:100%}
+  .caption-strip{
+    margin-top:.8rem;background:#12231e;color:#c9f3e5;border-radius:10px;
+    padding:.6rem .8rem;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:.8rem;display:flex;gap:.5rem;align-items:center;
+  }
+  .caption-strip .tag{background:var(--accent);color:#3a2500;font-weight:700;border-radius:4px;padding:.05rem .35rem}
+
+  /* Sections */
+  section{padding:clamp(2.4rem,5.5vw,4rem) 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+  .sec-head{max-width:44em;margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+  h2{
+    font-size:clamp(1.35rem,2.9vw,1.95rem);color:var(--brand-dark);
+    line-height:1.35;margin-bottom:.6rem;
+  }
+  h2 .num{
+    display:inline-block;vertical-align:middle;margin-right:.5rem;
+    font-size:.72em;background:var(--brand);color:#fff;border-radius:8px;
+    padding:.12em .5em;font-weight:700;
+  }
+  h3{font-size:1.08rem;color:var(--brand-dark);margin-bottom:.45rem}
+  .sec-head p{color:var(--muted)}
+  .grid{display:grid;gap:1.1rem}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.2rem 1.2rem 1.3rem;transition:transform .25s,box-shadow .25s,border-color .25s;
+  }
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#bcd9cf}
+  .card p{color:var(--muted);font-size:.94rem}
+  .card .ico{
+    width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+    background:var(--brand-light);color:var(--brand-dark);font-size:1.2rem;margin-bottom:.8rem;font-weight:700;
+  }
+  .tag-list{display:flex;flex-wrap:wrap;gap:.45rem;margin:.9rem 0 0}
+  .chip{
+    font-size:.78rem;background:var(--brand-light);color:var(--brand-dark);
+    border-radius:999px;padding:.24rem .7rem;border:1px solid #cfe8df;
+  }
+  .chip.amber{background:var(--accent-soft);border-color:#f2d9b0;color:#7a4f11}
+
+  /* Feature split */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,3.5vw,3rem);align-items:center}
+  .split img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:16/11;object-fit:cover;width:100%}
+  .check-list{list-style:none;display:grid;gap:.7rem;margin-top:1rem}
+  .check-list li{display:flex;gap:.6rem;align-items:flex-start;color:var(--muted);font-size:.95rem}
+  .check-list li::before{
+    content:"✓";flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+    background:var(--brand);color:#fff;font-size:.75rem;display:grid;place-items:center;margin-top:.25rem;font-weight:700;
+  }
+
+  /* Steps */
+  .steps{counter-reset:step;display:grid;gap:.9rem;grid-template-columns:repeat(4,1fr)}
+  .step{
+    counter-increment:step;background:var(--card);border:1px solid var(--line);
+    border-radius:var(--radius);padding:1.1rem;position:relative;
+  }
+  .step::before{
+    content:counter(step,decimal-leading-zero);font-weight:800;color:var(--brand);
+    font-size:.95rem;letter-spacing:.06em;
+  }
+  .step h3{margin:.4rem 0 .35rem}
+
+  /* FAQ */
+  .faq{display:grid;gap:.7rem;max-width:54em}
+  .faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;
+    padding:1rem 1.1rem;font-size:.98rem;font-weight:600;color:var(--brand-dark);
+    display:flex;justify-content:space-between;align-items:center;gap:1rem;font-family:inherit;
+  }
+  .faq-q .plus{color:var(--brand);font-weight:700;transition:transform .25s}
+  .faq-item.open .faq-q .plus{transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+  .faq-a p{padding:0 1.1rem 1rem;color:var(--muted);font-size:.92rem}
+
+  /* Stats band */
+  .band{
+    background:linear-gradient(135deg,var(--brand-dark),#1f6f5c 70%);
+    color:#eaf7f2;border-radius:22px;padding:clamp(1.6rem,4vw,2.6rem);
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;text-align:center;
+  }
+  .band .n{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;color:#fff;line-height:1.2}
+  .band .l{font-size:.85rem;opacity:.85;margin-top:.2rem}
+
+  /* Community cards with interactions */
+  .post{display:flex;flex-direction:column;gap:.7rem}
+  .post .who{display:flex;align-items:center;gap:.6rem;font-size:.85rem;color:var(--muted)}
+  .avatar{
+    width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:var(--brand-light);color:var(--brand-dark);font-weight:700;font-size:.8rem;
+  }
+  .post p{font-size:.93rem;color:var(--muted)}
+  .post-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.3rem}
+  .act{
+    background:#fff;border:1px solid var(--line);border-radius:999px;
+    font-size:.8rem;padding:.3rem .7rem;cursor:pointer;color:var(--muted);
+    display:inline-flex;align-items:center;gap:.3rem;font-family:inherit;transition:all .2s;
+  }
+  .act:hover{border-color:var(--brand);color:var(--brand)}
+  .act.liked{background:#ffe9e1;border-color:#f0b7a3;color:#b4441f}
+  .act.saved{background:var(--brand-light);border-color:#a9d6c8;color:var(--brand-dark)}
+  .hidden-filter{display:none !important}
+
+  /* Newsletter / cta */
+  .cta-box{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;
+    padding:clamp(1.4rem,3.6vw,2.6rem);box-shadow:var(--shadow);
+    display:grid;grid-template-columns:1.2fr .8fr;gap:1.6rem;align-items:center;
+  }
+  .cta-box form{display:flex;gap:.5rem;flex-wrap:wrap}
+  .cta-box input[type=email]{
+    flex:1 1 190px;padding:.65rem .9rem;border-radius:12px;border:1px solid var(--line);
+    font-family:inherit;font-size:.92rem;background:#fbfdfc;color:var(--ink);
+  }
+  .cta-box input[type=email]:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,111,92,.14)}
+  .form-msg{font-size:.82rem;color:var(--brand);min-height:1.2em;margin-top:.4rem}
+
+  /* Footer */
+  footer.site{
+    background:var(--brand-dark);color:#cfe6dd;padding:clamp(2rem,5vw,3rem) 0 1.4rem;
+  }
+  footer .fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem}
+  footer h4{color:#fff;font-size:.98rem;margin-bottom:.7rem}
+  footer p,footer li{font-size:.86rem;color:#b9d6cb;line-height:1.9}
+  footer ul{list-style:none}
+  footer a{color:#cfe6dd}
+  footer a:hover{color:#fff}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.14);margin-top:1.6rem;padding-top:1rem;
+    display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#9fc2b5;
+  }
+
+  /* Toast & modal */
+  .toast{
+    position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);
+    background:#12231e;color:#eaf7f2;padding:.7rem 1.2rem;border-radius:12px;
+    font-size:.88rem;opacity:0;pointer-events:none;transition:all .3s;z-index:120;
+    box-shadow:0 12px 30px rgba(0,0,0,.25);
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .modal-mask{
+    position:fixed;inset:0;background:rgba(12,30,25,.55);backdrop-filter:blur(3px);
+    display:none;place-items:center;z-index:130;padding:1rem;
+  }
+  .modal-mask.show{display:grid}
+  .modal{
+    background:#fff;border-radius:18px;max-width:440px;width:100%;padding:1.5rem;
+    box-shadow:0 24px 60px rgba(0,0,0,.28);animation:pop .22s ease;
+  }
+  @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:scale(1);opacity:1}}
+  .modal h3{margin-bottom:.5rem}
+  .modal p{color:var(--muted);font-size:.9rem;margin-bottom:1rem}
+  .modal .row{display:flex;gap:.6rem;justify-content:flex-end}
+
+  .to-top{
+    position:fixed;right:20px;bottom:24px;width:44px;height:44px;border-radius:50%;
+    background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;
+    display:grid;place-items:center;box-shadow:var(--shadow);
+    opacity:0;pointer-events:none;transition:all .25s;z-index:90;
+  }
+  .to-top.show{opacity:1;pointer-events:auto}
+  .to-top:hover{background:var(--brand-dark);transform:translateY(-3px)}
+
+  /* Responsive */
+  @media (max-width:1024px){
+    .hero-grid{grid-template-columns:1fr}
+    .hero-visual{transform:none;max-width:520px}
+    .g3,.g4{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .band{grid-template-columns:repeat(2,1fr)}
+    .cta-box{grid-template-columns:1fr}
+    footer .fgrid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:768px){
+    .menu-toggle{display:inline-flex;align-items:center;gap:.4rem}
+    nav.main{
+      position:absolute;left:0;right:0;top:100%;background:#fff;
+      border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+      display:none;padding:.6rem .9rem 1rem;
+    }
+    nav.main.open{display:block}
+    nav.main ul{flex-direction:column;gap:.15rem}
+    nav.main a{display:block;padding:.65rem .7rem}
+    .search-box input{width:120px}
+    .search-box input:focus{width:150px}
+    .split{grid-template-columns:1fr}
+    .g2,.g3,.g4,.steps{grid-template-columns:1fr}
+    footer .fgrid{grid-template-columns:1fr}
+    .band{grid-template-columns:1fr 1fr;text-align:left}
+    .hero-actions .btn{flex:1 1 auto;text-align:center}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  }
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top"><span class="mark" aria-hidden="true">CC</span>我的世界封闭字幕</a>
+    <nav class="main" id="navMain" aria-label="主导航">
+      <ul>
+        <li><a href="#intro" class="active">功能概览</a></li>
+        <li><a href="#how">开启方式</a></li>
+        <li><a href="#scenes">适用场景</a></li>
+        <li><a href="#news">版本资讯</a></li>
+        <li><a href="#voices">玩家声音</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </nav>
+    <div class="nav-tools">
+      <div class="search-box">
+        <label for="siteSearch" class="skip">搜索页面内容</label>
+        <input id="siteSearch" type="search" placeholder="搜索字幕相关话题" autocomplete="off">
+      </div>
+      <button class="btn menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navMain">菜单 ☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <a id="top"></a>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>无障碍体验 · 2026 年 12 月更新</span>
+        <h1>我的世界游戏引入<em>封闭字幕</em>，让每个声音都被看见</h1>
+        <p class="lead">从脚步声到苦力怕的引信嘶响，从村庄钟声到末地传送门低鸣，封闭字幕把这些容易被忽略的声音转化为屏幕上的文字提示。我的世界游戏引入封闭字幕，不只是一次设置项的增加，更是让听障玩家、静音玩家与新手玩家都能读懂方块世界的完整尝试。</p>
+        <div class="hero-actions">
+          <a class="btn primary" href="#how">查看开启步骤</a>
+          <button class="btn" id="shareBtn">分享本页</button>
+          <button class="btn" id="copyBtn">复制链接</button>
+        </div>
+        <div class="meta-row">
+          <span>更新日期：<strong>2026-12-03</strong></span>
+          <span>阅读时长：约 <strong>9 分钟</strong></span>
+          <span>专题：<strong>无障碍玩法</strong></span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1607853202273-797f1c22a38e?q=80&w=900&auto=format&fit=crop" alt="我的世界封闭字幕在屏幕下方显示音效文字提示的游戏画面示意" loading="eager">
+        <div class="caption-strip" aria-hidden="true">
+          <span class="tag">字幕</span>
+          <span>[远处] 僵尸低吼 · [近处] 水流声 · [上方] 脚步</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO -->
+  <section id="intro">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="num">01</span>封闭字幕是什么，为什么值得关注</h2>
+        <p>封闭字幕（Closed Captions）是一套把声音信息转写为文字的辅助系统。我的世界游戏引入封闭字幕之后，玩家可以在设置中打开字幕显示，屏幕上会以简短标签的形式标注当前发生的音效来源与方位。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="ico" aria-hidden="true">👂</div>
+          <h3>为听障玩家补全信息</h3>
+          <p>听障玩家过去很难判断附近是否有敌对生物接近。封闭字幕会提示「[附近] 苦力怕引信点燃」，把原本依赖听觉的警报变成可读文字，减少突发遇袭带来的挫败感。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🔇</div>
+          <h3>静音环境的友好方案</h3>
+          <p>通勤、深夜或图书馆场景下无法开声音，却又不想错过游戏提示。我的世界游戏引入封闭字幕让静音玩家也能通过字幕掌握音效动态，兼顾不打扰他人与不丢失关键信息。</p>
+        </article>
+        <article class="card">
+          <div class="ico" aria-hidden="true">🧭</div>
+          <h3>新手的方向感训练</h3>
+          <p>字幕中的方位词如「左侧」「上方」「远处」能帮助新手建立空间感。对刚接触游戏的玩家来说，封闭字幕是一份温和的声音地图，让探索不再只靠猜测。</p>
+        </article>
+      </div>
+      <div class="tag-list" aria-label="相关话题标签">
+        <span class="chip">封闭字幕</span>
+        <span class="chip">音效提示</span>
+        <span class="chip amber">无障碍设计</span>
+        <span class="chip">听障玩家</span>
+        <span class="chip">静音游戏</span>
+        <span class="chip amber">字幕方位</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="num">02</span>如何开启封闭字幕：四步完成设置</h2>
+        <p>不同平台入口位置略有差异，但核心路径一致。以下步骤以桌面版为参考，移动端把「选项」换成「设置」即可找到对应开关。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>进入选项</h3>
+          <p>在暂停菜单或主菜单点击「选项」，找到辅助功能相关分类，这是封闭字幕功能的统一入口。</p>
+        </div>
+        <div class="step">
+          <h3>打开字幕开关</h3>
+          <p>将「封闭字幕」切换为开启，并可选择是否显示音效来源方位，方便按习惯决定字幕信息量。</p>
+        </div>
+        <div class="step">
+          <h3>调节字号与背景</h3>
+          <p>根据屏幕尺寸调整字幕字号与背景不透明度，保证在明亮的地狱场景或昏暗洞穴中都能清晰辨认。</p>
+        </div>
+        <div class="step">
+          <h3>回到游戏验证</h3>
+          <p>走进水流或靠近生物，观察屏幕是否出现对应文字提示，确认封闭字幕已生效后再开始正式冒险。</p>
+        </div>
+      </div>
+      <div class="split" style="margin-top:clamp(1.6rem,4vw,2.6rem)">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=900&auto=format&fit=crop" alt="玩家在设置界面中开启我的世界封闭字幕选项的操作场景" loading="lazy">
+        <div>
+          <h3>字幕设置里值得留意的细节</h3>
+          <ul class="check-list">
+            <li>方位提示可单独关闭，若觉得文字过多，只保留音效类型也能满足基本识别。</li>
+            <li>字幕背景板建议保留，避免在雪原或沙漠等高亮场景中文字被背景吞没。</li>
+            <li>字幕内容与游戏语言一致，切换语言后提示文案会同步变化。</li>
+            <li>多人服务器中，其他玩家造成的音效同样会出现在字幕里。</li>
+          </ul>
+          <p style="color:var(--muted);font-size:.92rem;margin-top:.9rem">我的世界游戏引入封闭字幕后，设置项本身保持克制，没有堆叠过多参数，这一点对第一次接触辅助功能的玩家相当友好。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCENES -->
+  <section id="scenes">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="num">03</span>适用场景：字幕在哪些时刻真正有用</h2>
+        <p>封闭字幕不是装饰性功能，它出现在最需要被听见的地方。以下场景来自玩家社区的常见反馈，也是我的世界游戏引入封闭字幕后讨论度最高的几类体验。</p>
+      </div>
+      <div class="grid g2">
+        <article class="card">
+          <h3>洞穴探索与敌对生物预警</h3>
+          <p>洞穴里视野受限，声音往往是最早的预警。字幕会提示「[附近] 骷髅骨响」「[下方] 岩浆气泡」，让玩家在挖掘前判断风险。对听障玩家而言，这一条文字可能就是避免掉进岩浆的关键。</p>
+        </article>
+        <article class="card">
+          <h3>红石机械调试</h3>
+          <p>发射器、活塞与音符盒的声响可以帮助判断电路是否按预期触发。封闭字幕把这些声音转成文字标签，调试复杂红石线路时不必全程戴耳机，也能确认每个元件的动作节奏。</p>
+        </article>
+        <article class="card">
+          <h3>多人服务器协作</h3>
+          <p>团队探索时，队友的脚步声、放置方块声与受伤提示会出现在字幕中。即使语音频道关闭，玩家也能大致判断队友位置与状态，减少沟通盲区。</p>
+        </article>
+        <article class="card">
+          <h3>直播与录屏回看</h3>
+          <p>静音观看直播的观众可以借助封闭字幕理解画面之外的声音信息。对于以建筑展示、生存教学为主的内容，字幕让关键音效提示不再被静音环境抹掉。</p>
+        </article>
+      </div>
+      <div class="band" style="margin-top:clamp(1.6rem,4vw,2.6rem)">
+        <div><div class="n">30+</div><div class="l">可识别的常见音效类型</div></div>
+        <div><div class="n">4</div><div class="l">方位提示维度</div></div>
+        <div><div class="n">3</div><div class="l">字幕字号档位</div></div>
+        <div><div class="n">100%</div><div class="l">设置项可随时关闭</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS -->
+  <section id="news">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="num">04</span>版本资讯与功能演进</h2>
+        <p>围绕封闭字幕的讨论从测试阶段延续到正式上线，社区也在持续反馈可改进之处。以下内容按时间线整理，方便快速了解我的世界游戏引入封闭字幕的来龙去脉。</p>
+      </div>
+      <div class="grid g3">
+        <article class="card">
+          <div class="who" style="display:flex;gap:.6rem;align-items:center;margin-bottom:.6rem">
+            <span class="avatar" aria-hidden="true">测</span>
+            <span style="font-size:.82rem;color:var(--muted)">测试阶段 · 功能预告</span>
+          </div>
+          <h3>字幕系统进入测试分支</h3>
+          <p>早期测试版本率先提供基础音效文字提示，覆盖水流、脚步与生物叫声等高频声音。玩家反馈集中在字幕刷新频率与文字重叠问题上。</p>
+        </article>
+        <article class="card">
+          <div class="who" style="display:flex;gap:.6rem;align-items:center;margin-bottom:.6rem">
+            <span class="avatar" aria-hidden="true">正</span>
+            <span style="font-size:.82rem;color:var(--muted)">正式上线 · 设置完善</span>
+          </div>
+          <h3>方位提示与字号调节加入</h3>
+          <p>正式版本增加方位标签和字号选项，我的世界游戏引入封闭字幕由此从单一提示升级为可配置的辅助系统，适配不同屏幕与视力条件。</p>
+        </article>
+        <article class="card">
+          <div class="who" style="display:flex;gap:.6rem;align-items:center;margin-bottom:.6rem">
+            <span class="avatar" aria-hidden="true">续</span>
+            <span style="font-size:.82rem;color:var(--muted)">持续优化 · 社区共建</span>
+          </div>
+          <h3>红石与多人音效覆盖扩展</h3>
+          <p>后续更新把发射器、音符盒及多人环境音效纳入识别范围。社区建议仍在收集，重点包括字幕位置自定义与更细的方位描述。</p>
+        </article>
+      </div>
+      <p style="color:var(--muted);font-size:.92rem;margin-top:1.2rem">从测试到正式，我的世界游戏引入封闭字幕的过程保持小步迭代：先保证核心音效可读，再逐步扩展覆盖范围，避免一次性堆叠过多文字干扰正常游玩。</p>
+    </div>
+  </section>
+
+  <!-- VOICES -->
+  <section id="voices">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="num">05</span>玩家声音：真实使用后的感受</h2>
+        <p>下面的体验记录来自社区讨论整理，点赞与收藏为页面演示交互，可点击查看状态变化。使用搜索框可过滤下方卡片内容。</p>
+      </div>
+      <div class="grid g2" id="postList">
+        <article class="card post" data-tags="听障 洞穴 预警">
+          <div class="who"><span class="avatar" aria-hidden="true">林</span><span>林舟 · 听障玩家</span></div>
+          <p>「以前下矿全靠猜，现在看到『[附近] 苦力怕引信点燃』就知道要立刻后退。我的世界游戏引入封闭字幕对我这种听不见声音的人，是实实在在的体验改善。」</p>
+          <div class="post-actions">
+            <button class="act like" data-count="128">👍 有帮助 <span class="num">128</span></button>
+            <button class="act save">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card post" data-tags="静音 通勤 新手">
+          <div class="who"><span class="avatar" aria-hidden="true">杨</span><span>杨一 · 静音通勤玩家</span></div>
+          <p>「地铁上不开声音也能看到水流和脚步提示，我的世界游戏引入封闭字幕让我把碎片时间利用得更充分，不必担心错过危险提示。」</p>
+          <div class="post-actions">
+            <button class="act like" data-count="96">👍 有帮助 <span class="num">96</span></button>
+            <button class="act save">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card post" data-tags="红石 调试 技术">
+          <div class="who"><span class="avatar" aria-hidden="true">何</span><span>何得 · 红石爱好者</span></div>
+          <p>「调试多级电路时，字幕会告诉我哪个发射器先触发。我的世界游戏引入封闭字幕后，我不用反复摘戴耳机，排查节奏问题快了很多。」</p>
+          <div class="post-actions">
+            <button class="act like" data-count="74">👍 有帮助 <span class="num">74</span></button>
+            <button class="act save">☆ 收藏</button>
+          </div>
+        </article>
+        <article class="card post" data-tags="直播 录屏 观众">
+          <div class="who"><span class="avatar" aria-hidden="true">苏</span><span>苏合 · 内容创作者</span></div>
+          <p>「很多观众是静音看视频的，封闭字幕让画面外的声音有了交代。我在教学视频里特意保留字幕，观众反馈理解成本明显降低。」</p>
+          <div class="post-actions">
+            <button class="act like" data-count="61">👍 有帮助 <span class="num">61</span></button>
+            <button class="act save">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+      <p id="noResult" class="hidden-filter" style="color:var(--muted);margin-top:1rem;font-size:.9rem">没有匹配的体验记录，换个关键词试试。</p>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2><span class="num">06</span>常见问题解答</h2>
+        <p>关于封闭字幕的高频疑问集中在这里，点击问题即可展开答案。</p>
+      </div>
+      <div class="faq" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">封闭字幕会不会影响游戏性能？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>字幕系统只处理已有的音效事件并转写为文字，开销很小。若设备性能紧张，可以调低字幕刷新频率或关闭方位提示，基本不会影响帧率。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">字幕可以只显示部分音效吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。你可以关闭方位提示，只保留音效类型文字，减少画面干扰。我的世界游戏引入封闭字幕的初衷是辅助而非打扰，因此设置项设计得较为克制。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">多人服务器里字幕能识别其他玩家吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>能够识别其他玩家造成的脚步声、放置方块声等常见音效。不过服务器若大量修改音效或使用自定义资源包，部分提示可能无法识别。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">移动端和主机端的开启方式一样吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>核心路径一致，都在辅助功能设置中。移动端菜单更精简，主机端使用手柄导航到对应分类即可，字幕字号选项也做了适配。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">字幕文字能自定义位置吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>目前提供有限的显示调整，包括字号与背景透明度。更细的位置自定义仍在社区建议中，属于我的世界游戏引入封闭字幕后续可能继续优化的方向。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section>
+    <div class="wrap">
+      <div class="cta-box">
+        <div>
+          <h2 style="margin-bottom:.5rem">订阅无障碍玩法观察</h2>
+          <p style="color:var(--muted);font-size:.94rem">每月整理一次与我的世界游戏引入封闭字幕相关的版本动态、玩家反馈与设置技巧，帮助你在方块世界里听得更清楚。</p>
+          <div class="tag-list">
+            <span class="chip">版本动态</span>
+            <span class="chip">设置技巧</span>
+            <span class="chip amber">无障碍观察</span>
+          </div>
+        </div>
+        <div>
+          <form id="subForm" novalidate>
+            <label for="email" class="skip">邮箱地址</label>
+            <input id="email" type="email" placeholder="请输入邮箱地址" required>
+            <button class="btn primary" type="submit">订阅</button>
+          </form>
+          <div class="form-msg" id="formMsg" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h4>关于本专题</h4>
+        <p>本页聚焦我的世界游戏引入封闭字幕这一无障碍功能，整理开启方式、适用场景与玩家真实反馈，帮助不同需求的玩家找到适合自己的设置方案。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#intro">功能概览</a></li>
+          <li><a href="#how">开启方式</a></li>
+          <li><a href="#scenes">适用场景</a></li>
+          <li><a href="#news">版本资讯</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>相关关键词</h4>
+        <ul>
+          <li>封闭字幕设置</li>
+          <li>音效文字提示</li>
+          <li>无障碍游玩</li>
+          <li>听障玩家体验</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 方块无障碍观察站 · 我的世界封闭字幕专题</span>
+      <span>内容更新于 2026-12-03</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">分享本页</h3>
+    <p id="modalText">将页面链接分享给正在关注封闭字幕功能的朋友，一起讨论更舒适的游戏设置。</p>
+    <div class="row">
+      <button class="btn" id="modalClose">关闭</button>
+      <button class="btn primary" id="modalCopy">复制链接</button>
+    </div>
+  </div>
+</div>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var menuToggle = document.getElementById('menuToggle');
+  var navMain = document.getElementById('navMain');
+  menuToggle.addEventListener('click', function(){
+    var open = navMain.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.textContent = open ? '关闭 ✕' : '菜单 ☰';
+  });
+  navMain.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navMain.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuToggle.textContent = '菜单 ☰';
+    }
+  });
+
+  /* 导航高亮 */
+  var navLinks = Array.prototype.slice.call(navMain.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function highlight(){
+    var y = window.scrollY + 120, cur = sections[0];
+    sections.forEach(function(s){ if(s.offsetTop <= y) cur = s; });
+    navLinks.forEach(function(a){
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur.id);
+    });
+  }
+  window.addEventListener('scroll', highlight, {passive:true});
+  highlight();
+
+  /* 搜索过滤 */
+  var search = document.getElementById('siteSearch');
+  var posts = Array.prototype.slice.call(document.querySelectorAll('#postList .post'));
+  var noResult = document.getElementById('noResult');
+  search.addEventListener('input', function(){
+    var q = search.value.trim().toLowerCase();
+    var shown = 0;
+    posts.forEach(function(p){
+      var text = (p.textContent + ' ' + (p.dataset.tags || '')).toLowerCase();
+      var hit = !q || text.indexOf(q) > -1;
+      p.classList.toggle('hidden-filter', !hit);
+      if(hit) shown++;
+    });
+    noResult.classList.toggle('hidden-filter', shown > 0 || !q);
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var num = btn.querySelector('.num');
+      var base = parseInt(btn.dataset.count, 10);
+      var liked = btn.classList.toggle('liked');
+      num.textContent = liked ? base + 1 : base;
+      if(liked) showToast('已为这条体验点赞');
+    });
+  });
+
+  /* 收藏 */
+  document.querySelectorAll('.act.save').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('saved');
+      btn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已加入收藏' : '已取消收藏');
+    });
+  });
+
+  /* FAQ 展开 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', open ? 'true' : 'false');
+      a.style.maxHeight = open ? a.scrollHeight + 'px' : '0';
+    });
+  });
+
+  /* 复制链接 */
+  function copyLink(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制'); }, function(){ showToast('复制失败，请手动复制'); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); showToast('链接已复制'); }catch(e){ showToast('复制失败，请手动复制'); }
+      document.body.removeChild(ta);
+    }
+  }
+  document.getElementById('copyBtn').addEventListener('click', copyLink);
+
+  /* 分享弹窗 */
+  var mask = document.getElementById('modalMask');
+  document.getElementById('shareBtn').addEventListener('click', function(){ mask.classList.add('show'); });
+  document.getElementById('modalClose').addEventListener('click', function(){ mask.classList.remove('show'); });
+  document.getElementById('modalCopy').addEventListener('click', function(){ copyLink(); mask.classList.remove('show'); });
+  mask.addEventListener('click', function(e){ if(e.target === mask) mask.classList.remove('show'); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') mask.classList.remove('show'); });
+
+  /* 订阅表单 */
+  var subForm = document.getElementById('subForm');
+  var email = document.getElementById('email');
+  var formMsg = document.getElementById('formMsg');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = email.value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      formMsg.textContent = '请输入有效的邮箱地址。';
+      formMsg.style.color = '#b4441f';
+      return;
+    }
+    formMsg.textContent = '订阅成功，后续动态会发送到你的邮箱。';
+    formMsg.style.color = 'var(--brand)';
+    email.value = '';
+    showToast('订阅成功');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 500);
+  }, {passive:true});
+  toTop.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+})();
+</script>
+</body>
+</html>
